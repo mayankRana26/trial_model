@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UKYRO Admin Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#020617,#07132b,#130b2b);
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    display:flex;
+}
+
+.sidebar{
+    width:260px;
+    min-height:100vh;
+    background:rgba(255,255,255,0.03);
+    backdrop-filter:blur(20px);
+    border-right:1px solid rgba(255,255,255,0.08);
+    padding:30px 20px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:40px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    padding:14px 18px;
+    margin-bottom:10px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.menu li:hover{
+    background:rgba(255,255,255,.08);
+}
+
+.active{
+    background:#0ea5e9;
+    color:#000;
+    font-weight:600;
+}
+
+.content{
+    flex:1;
+    padding:30px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:32px;
+}
+
+.header p{
+    color:#94a3b8;
+}
+
+.logout-btn{
+    padding:12px 22px;
+    border:none;
+    border-radius:12px;
+    background:#111827;
+    color:white;
+    cursor:pointer;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,.04);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:25px;
+}
+
+.card h3{
+    color:#94a3b8;
+    font-size:15px;
+}
+
+.card h1{
+    font-size:42px;
+    margin-top:10px;
+}
+
+.card p{
+    color:#22c55e;
+    margin-top:8px;
+}
+
+.green{
+    color:#22c55e;
+}
+
+.blue{
+    color:#38bdf8;
+}
+
+.orange{
+    color:#f59e0b;
+}
+
+.growth-box{
+    margin-top:30px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:25px;
+}
+
+.growth-box h2{
+    margin-bottom:20px;
+}
+
+.growth-row{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.growth-row:last-child{
+    border-bottom:none;
+}
+
+.badge{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        min-height:auto;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🚖 UKRA Admin
+        </div>
+
+        <ul class="menu">
+            <li class="active">Dashboard</li>
+            <li>Passengers</li>
+            <li>Drivers</li>
+            <li>Trips</li>
+            <li>Bookings</li>
+        </ul>
+
+    </aside>
+
+    <main class="content">
+
+        <div class="header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Passenger Analytics Overview</p>
+            </div>
+
+            <button class="logout-btn">
+                Logout
+            </button>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Passengers</h3>
+                <h1 id="totalPassengers">450</h1>
+                <p>All passengers joined in last 5 days</p>
+            </div>
+
+            <div class="card">
+                <h3>Verified Passengers</h3>
+                <h1 class="green">432</h1>
+            </div>
+
+            <div class="card">
+                <h3>Active Today</h3>
+                <h1 class="blue">187</h1>
+            </div>
+
+            <div class="card">
+                <h3>New Today</h3>
+                <h1 class="orange">110</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Drivers</h3>
+                <h1>0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Bookings</h3>
+                <h1>0</h1>
+            </div>
+
+        </div>
+
+        <div class="growth-box">
+
+            <h2>Passenger Growth (Last 5 Days)</h2>
+
+            <div class="growth-row">
+                <span>5 Days Ago</span>
+                <span class="badge">+25</span>
+            </div>
+
+            <div class="growth-row">
+                <span>4 Days Ago</span>
+                <span class="badge">+50</span>
+            </div>
+
+            <div class="growth-row">
+                <span>3 Days Ago</span>
+                <span class="badge">+75</span>
+            </div>
+
+            <div class="growth-row">
+                <span>2 Days Ago</span>
+                <span class="badge">+100</span>
+            </div>
+
+            <div class="growth-row">
+                <span>Yesterday</span>
+                <span class="badge">+90</span>
+            </div>
+
+            <div class="growth-row">
+                <span>Today</span>
+                <span class="badge">+110</span>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+let count = 0;
+let target = 450;
+
+const counter = document.getElementById("totalPassengers");
+
+const interval = setInterval(() => {
+
+    count += 5;
+
+    counter.innerText = count;
+
+    if(count >= target){
+        counter.innerText = target;
+        clearInterval(interval);
+    }
+
+},10);
+
+</script>
+
+</body>
+</html>
